@@ -1,4 +1,5 @@
 (() => {
+  requestAnimationFrame(() => document.body.classList.add('is-loaded'));
   const q = (s, p=document) => p.querySelector(s);
   const qa = (s, p=document) => [...p.querySelectorAll(s)];
 
@@ -22,6 +23,10 @@
   const parallaxEls = qa('.parallax');
   const threadSections = qa('.thread-section');
   const memoryThread = q('.memory-thread');
+  const homecoming = q('.homecoming-visual');
+  const craftedHeads = qa('.section-heading,.plan-intro,.memory-head');
+  const headIO = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('section-active'); }); }, {threshold:.2});
+  craftedHeads.forEach(el => headIO.observe(el));
 
   const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v));
   const sectionProgress = (el, start=.78, end=.15) => {
@@ -53,6 +58,11 @@
 
     threadSections.forEach(sec => drawPaths(sec, sectionProgress(sec)));
     if(memoryThread) drawPaths(memoryThread, sectionProgress(memoryThread, .9, .25));
+    if(homecoming){
+      const p = sectionProgress(homecoming, .95, .12);
+      const scale = 1.055 - (p * .045);
+      homecoming.style.setProperty('--homecoming-scale', scale.toFixed(4));
+    }
   }
 
   let raf = 0;
