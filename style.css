@@ -76,7 +76,7 @@ footer{background:#0a0a09;color:rgba(255,255,255,.46);padding:30px 5vw 38px;disp
 .hero{isolation:isolate;background:#0b0b0a}
 .hero-bg{position:absolute;inset:-2.5%;z-index:0;overflow:hidden;opacity:0;transition:opacity 7.5s cubic-bezier(.22,.61,.22,1) 2.2s}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 52%;transform:scale(1.055);filter:saturate(.78) contrast(.95) brightness(.72);transition:transform 20s cubic-bezier(.2,.65,.2,1) 1.4s}
-body.is-loaded .hero-bg{opacity:.28}
+body.is-loaded .hero-bg{opacity:.34}
 body.is-loaded .hero-bg img{transform:scale(1.012)}
 .hero-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,9,8,.94) 0%,rgba(9,9,8,.83) 38%,rgba(9,9,8,.64) 66%,rgba(9,9,8,.76) 100%),linear-gradient(180deg,rgba(9,9,8,.42),rgba(9,9,8,.06) 46%,rgba(9,9,8,.7));pointer-events:none}
 .hero-weave{z-index:1;opacity:.14}
@@ -119,7 +119,7 @@ body.is-loaded .scroll-cue{opacity:1}
 
 @media(max-width:900px){
   .hero-bg{inset:0 -18%}
-  body.is-loaded .hero-bg{opacity:.25}
+  body.is-loaded .hero-bg{opacity:.31}
   .hero-bg img{object-position:51% center}
   .hero-veil{background:linear-gradient(180deg,rgba(9,9,8,.84) 0%,rgba(9,9,8,.68) 42%,rgba(9,9,8,.79) 100%)}
   .hero-title{letter-spacing:.012em}
@@ -127,7 +127,104 @@ body.is-loaded .scroll-cue{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-bg,.hero-bg img,.site-header,.scroll-cue{transition:none}
-  body.is-loaded .hero-bg{opacity:.25}
+  body.is-loaded .hero-bg{opacity:.31}
   .hero-bg img{transform:scale(1.012)}
   .homecoming-visual .homecoming-img{transform:none!important}
+}
+
+/* v4 — mobile typography composed by meaning, not browser accident */
+.mobile-lines{display:none}
+.responsive-headline .desktop-lines,.responsive-headline .mobile-lines{font:inherit;letter-spacing:inherit;line-height:inherit}
+.story-phrase{display:inline}
+
+@media (max-width:900px){
+  /* The desktop header was colliding with section labels on iPhone. Keep it as an opening mark only. */
+  .site-header{position:absolute}
+
+  /* Japanese display type: slightly smaller, wider measure, intentional line endings. */
+  .desktop-lines{display:none!important}
+  .mobile-lines{display:inline!important}
+  .responsive-headline{max-width:none!important;text-wrap:balance;word-break:normal;line-break:strict;overflow-wrap:normal}
+  .responsive-headline .mobile-lines{display:inline!important}
+
+  .hero-title,
+  .closing-inner h2{
+    font-size:clamp(44px,12.4vw,54px)!important;
+    line-height:1.12!important;
+    letter-spacing:.006em!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+  }
+  .hero-inner{padding-left:8vw;padding-right:8vw}
+  .closing-inner{padding-left:8vw;padding-right:8vw}
+
+  .exterior-copy{padding-left:1vw;padding-right:1vw}
+  .exterior-copy h2{
+    font-size:clamp(29px,8vw,34px)!important;
+    line-height:1.62!important;
+    letter-spacing:.025em!important;
+  }
+
+  .sticky-copy h2{
+    font-size:clamp(31px,8.35vw,36px)!important;
+    line-height:1.62!important;
+    letter-spacing:.025em!important;
+  }
+  .city{padding-left:8vw;padding-right:8vw}
+  .story{padding-left:56px;padding-right:1vw}
+  .story h3{
+    font-size:clamp(22px,6vw,27px)!important;
+    line-height:1.72!important;
+    letter-spacing:.025em;
+    text-wrap:balance;
+  }
+  .story-phrase{display:block}
+  .story p{font-size:12px;line-height:2.15;letter-spacing:.035em}
+
+  .section-heading h2{
+    font-size:clamp(31px,8.45vw,37px)!important;
+    line-height:1.58!important;
+    letter-spacing:.025em!important;
+  }
+
+  .time-copy h2{
+    font-size:clamp(29px,7.9vw,34px)!important;
+    line-height:1.62!important;
+  }
+
+  .plan{padding-left:10vw;padding-right:6vw}
+  .plan-intro h2{
+    font-size:clamp(31px,8.35vw,36px)!important;
+    line-height:1.62!important;
+    letter-spacing:.022em!important;
+  }
+
+  .common{padding-left:8vw;padding-right:8vw}
+  .common-copy h2{
+    font-size:clamp(28px,7.55vw,33px)!important;
+    line-height:1.72!important;
+    letter-spacing:.02em!important;
+    max-width:100%!important;
+  }
+  .common-copy p:not(.eyebrow){font-size:12px;line-height:2.15}
+
+  .memory{padding:14vh 7vw 14vh 10vw}
+  .memory-head h2{
+    font-size:clamp(28px,7.45vw,33px)!important;
+    line-height:1.68!important;
+    letter-spacing:.018em!important;
+    max-width:100%!important;
+  }
+  .memory-head>p:last-child{font-size:12px;line-height:2.15}
+
+  .eyebrow{margin-bottom:16px}
+  h2{hanging-punctuation:first last}
+}
+
+@media (max-width:390px){
+  .hero-title,.closing-inner h2{font-size:12vw!important}
+  .exterior-copy h2{font-size:7.75vw!important}
+  .sticky-copy h2,.plan-intro h2{font-size:8.05vw!important}
+  .common-copy h2,.memory-head h2{font-size:7.25vw!important}
+  .section-heading h2{font-size:8.15vw!important}
 }
