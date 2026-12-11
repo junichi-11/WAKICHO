@@ -53,16 +53,62 @@
       <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
     </section>
 
-    <section class="exterior-stage section-paper">
-      <div class="section-index">00 / ARCHITECTURE</div>
-      <div class="exterior-sticky">
-        <div class="exterior-frame image-reveal parallax reveal" data-speed="0.025">
-          <img src="assets/exterior.webp" alt="京都市下京区和気町 新築計画 外観イメージ" />
-        </div>
-        <div class="exterior-copy reveal">
-          <p class="eyebrow">A NEW SCENE</p>
+    <section class="scene-expand section-paper" aria-label="外観と時間の移ろい">
+      <div class="scene-expand-sticky">
+        <div class="scene-intro">
+          <p class="eyebrow">00 / ARCHITECTURE</p>
           <h2 class="responsive-headline"><span class="desktop-lines">街並みに静かに重なる、<br>新しい暮らしの景。</span><span class="mobile-lines">街並みに静かに重なる、<br>新しい暮らしの景。</span></h2>
           <p>白い外壁と深い軒、木の質感。<br class="desktop-break">主張しすぎず、長く街に残る佇まいを目指します。</p>
+        </div>
+
+        <div class="scene-window" aria-hidden="true">
+          <div class="scene-image scene-day"><img src="assets/exterior.webp" alt=""></div>
+          <div class="scene-image scene-dusk"><img src="assets/exterior-dusk.webp" alt=""></div>
+          <div class="scene-shade"></div>
+          <div class="scene-full-copy">
+            <span>A NEW SCENE</span>
+            <p>昼の輪郭から、<br>夕暮れの灯りへ。</p>
+          </div>
+          <div class="scene-time" aria-hidden="true">
+            <span>DAY</span><i><b></b></i><span>DUSK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="design-process section-light" id="process" aria-label="外観イメージ検討プロセス">
+      <div class="process-grid">
+        <div class="process-copy">
+          <div class="process-intro reveal">
+            <p class="eyebrow">00.5 / PROCESS</p>
+            <h2>線から、<br>景へ。</h2>
+            <p class="body-copy">輪郭を確かめ、素材と光を重ねながら、<br class="desktop-break">少しずつ、この場所に似合う景色へ近づけていきます。</p>
+          </div>
+          <div class="process-steps">
+            <article class="process-step is-active" data-process-step="0">
+              <span>01 / LINE</span>
+              <h3>まず、輪郭を確かめます。</h3>
+              <p>建物の水平ラインや軒、外構との関係を、鉛筆の線だけで静かに見直します。</p>
+            </article>
+            <article class="process-step" data-process-step="1">
+              <span>02 / TONE</span>
+              <h3>素材と光を重ねます。</h3>
+              <p>白い外壁、木の軒、植栽、空の色。線だったものに、暮らしの温度を少しずつ加えます。</p>
+            </article>
+            <article class="process-step" data-process-step="2">
+              <span>03 / SCENE</span>
+              <h3>そして、ひとつの景になります。</h3>
+              <p>建物だけでなく、光や緑まで含めて、この街に残る佇まいとして整えていきます。</p>
+            </article>
+          </div>
+        </div>
+        <div class="process-visual-wrap reveal">
+          <div class="process-visual">
+            <img class="process-image is-active" data-process-image="0" src="assets/process-sketch.webp" alt="鉛筆線で外観の輪郭を検討するスケッチ" />
+            <img class="process-image" data-process-image="1" src="assets/process-color.webp" alt="素材と光を重ねた外観検討スケッチ" />
+            <img class="process-image" data-process-image="2" src="assets/exterior.webp" alt="外観完成イメージ" />
+            <div class="process-counter" aria-hidden="true"><b>01</b><i></i><span>03</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -118,31 +164,71 @@
         <p class="body-copy">1LDKは単身だけのためではなく、二人で暮らす住まいとして計画します。<br class="desktop-break">2LDKは、家族の時間を長く受け止められる住まいを目指します。</p>
       </div>
 
+      <div class="life-scene-nav reveal" role="tablist" aria-label="暮らしのシーン">
+        <button class="life-scene-btn is-active" type="button" data-life-target="0" role="tab" aria-selected="true">
+          <b>01</b><span>TOGETHER</span><small>食卓を中心に</small>
+        </button>
+        <button class="life-scene-btn" type="button" data-life-target="1" role="tab" aria-selected="false">
+          <b>02</b><span>FAMILY</span><small>それぞれの余白</small>
+        </button>
+        <button class="life-scene-btn" type="button" data-life-target="2" role="tab" aria-selected="false">
+          <b>03</b><span>MATERIAL</span><small>光と素材</small>
+        </button>
+      </div>
+
       <div class="gallery editorial-gallery">
-        <figure class="gallery-card gallery-primary reveal">
+        <figure class="gallery-card gallery-primary reveal" data-life-card="0" data-no="01" tabindex="0">
           <div class="img-shell"><img src="assets/interior1.webp" alt="木の質感を活かした2LDKの内観イメージ" /></div>
           <figcaption><span>2LDK / 01</span><strong>暮らしの真ん中に、食卓がある。</strong><p>家族がそれぞれの時間を持ちながら、自然と集まれるLDKです。</p></figcaption>
         </figure>
-        <figure class="gallery-card gallery-secondary reveal">
+        <figure class="gallery-card gallery-secondary reveal" data-life-card="1" data-no="02" tabindex="0">
           <div class="img-shell"><img src="assets/interior2.webp" alt="2LDKの内観イメージ" /></div>
           <figcaption><span>2LDK / 02</span><strong>家族の時間に、もうひとつの余白。</strong><p>家族それぞれの時間と、自然に集まる時間の両方を受け止めます。</p></figcaption>
         </figure>
-        <figure class="gallery-card gallery-tertiary reveal">
+        <figure class="gallery-card gallery-tertiary reveal" data-life-card="2" data-no="03" tabindex="0">
           <div class="img-shell"><img src="assets/interior3.webp" alt="木質感のある内観イメージ" /></div>
           <figcaption><span>LIVING / 03</span><strong>長く使える、穏やかな素材感。</strong><p>白と木、やわらかな光を基調に、住む人の家具や時間を静かに受け止めます。</p></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="time-shift section-dark">
-      <div class="time-copy reveal">
-        <p class="eyebrow">FROM DAY TO EVENING</p>
-        <h2 class="responsive-headline"><span class="desktop-lines">一日の終わりにも、<br>静かに帰りたくなる建物へ。</span><span class="mobile-lines">一日の終わりにも、<br>静かに帰りたくなる<br>建物へ。</span></h2>
-        <p>昼の輪郭から、夕方の灯りへ。<br>建物そのものは変えず、時間だけがゆっくり移ろいます。</p>
-      </div>
-      <div class="time-visual reveal">
-        <div class="time-card day-card"><img src="assets/exterior.webp" alt="昼の外観イメージ"><span>DAY</span></div>
-        <div class="time-card dusk-card"><img src="assets/exterior-dusk.webp" alt="夕暮れ時の外観イメージ"><span>DUSK</span></div>
+
+    <section class="design-rationale section-paper" aria-label="設計の根拠">
+      <div class="rationale-shell reveal">
+        <button class="rationale-toggle" type="button" aria-expanded="false" aria-controls="rationale-panel">
+          <span class="rationale-kicker">03.5 / DESIGN NOTE</span>
+          <span class="rationale-title">
+            <strong>暮らしから、設計へ。</strong>
+            <small>設計の根拠を見る</small>
+          </span>
+          <span class="rationale-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+
+        <div class="rationale-panel" id="rationale-panel">
+          <div class="rationale-panel-inner">
+            <div class="rationale-vertical" aria-hidden="true">暮らしを支える、計画の輪郭。</div>
+            <div class="rationale-grid">
+              <article class="rationale-card">
+                <span>01 / BALANCE</span>
+                <b>05<small>2LDK</small></b>
+                <h3>家族で長く暮らせる住戸を、計画の中心に。</h3>
+                <p>2LDKを5住戸。1LDKも単身だけに寄せず、カップルや新婚など二人暮らしを想定します。</p>
+              </article>
+              <article class="rationale-card">
+                <span>02 / COMMON</span>
+                <b>IN<small>DOOR</small></b>
+                <h3>共用部まで、住まいの質として考えます。</h3>
+                <p>屋内型の共用部とし、雨風への配慮、清掃性、素材や照明のつくり込みを両立させます。</p>
+              </article>
+              <article class="rationale-card">
+                <span>03 / MEMORY</span>
+                <b>02<small>LANTERNS</small></b>
+                <h3>残せるものは、次の景色へ。</h3>
+                <p>既存の庭に残る二つの灯篭は、新しい外構の景色へ。更新と継承を同時に考えます。</p>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -164,9 +250,9 @@
         <button class="floor-tab" data-floor="3" role="tab" aria-selected="false">3F</button>
       </div>
       <div class="floor-stage reveal">
-        <img src="assets/floor1.webp" data-floor-img="1" class="floor-img active" alt="1階平面図" />
-        <img src="assets/floor2.webp" data-floor-img="2" class="floor-img" alt="2階平面図" />
-        <img src="assets/floor3.webp" data-floor-img="3" class="floor-img" alt="3階平面図" />
+        <img src="assets/floor1.webp?v=20261210" data-floor-img="1" class="floor-img active" alt="1階平面図" />
+        <img src="assets/floor2.webp?v=20261210" data-floor-img="2" class="floor-img" alt="2階平面図" />
+        <img src="assets/floor3.webp?v=20261210" data-floor-img="3" class="floor-img" alt="3階平面図" />
       </div>
       <p class="plan-note">※計画図は現時点の提案内容です。行政協議・実施設計等により変更となる場合があります。</p>
     </section>
